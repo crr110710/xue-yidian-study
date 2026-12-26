@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>学一点 — 每日学习</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232f6751'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38' fill='white'%3E学%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="学一点首页">
+        <span class="brand-mark">学</span>
+        <span>学一点</span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-item active" data-view="today">
+          <span class="nav-icon">⌂</span><span>今日学习</span>
+        </button>
+        <button class="nav-item" data-view="library">
+          <span class="nav-icon">▦</span><span>课程库</span>
+        </button>
+        <button class="nav-item" data-view="review">
+          <span class="nav-icon">↻</span><span>复习计划</span>
+          <span class="nav-count" id="reviewCount">3</span>
+        </button>
+        <button class="nav-item" data-view="progress">
+          <span class="nav-icon">◒</span><span>学习记录</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" id="settingsButton">
+          <span class="nav-icon">⚙</span><span>设置</span>
+        </button>
+        <div class="profile">
+          <div class="avatar">C</div>
+          <div>
+            <strong>陈小明</strong>
+            <span>学习者</span>
+          </div>
+          <button class="more" aria-label="更多选项">•••</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="打开菜单">☰</button>
+        <div class="greeting">
+          <p id="todayDate">星期六，2026年12月26日</p>
+          <h1 id="pageTitle">早上好，小明</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" aria-label="通知">♢<span class="dot"></span></button>
+          <button class="primary-button" id="startLearning">开始学习 <span>→</span></button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section id="todayView" class="view active">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow">今日推荐 · 18 分钟</span>
+              <h2>打造清晰思维的<br />三个小习惯</h2>
+              <p>用可重复的方法整理信息，减少内耗，让决策更有把握。</p>
+              <button class="hero-button" id="continueLesson">继续课程 <span>→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="book book-back"></div>
+              <div class="book book-front">
+                <span>思考</span>
+                <span class="book-line"></span>
+              </div>
+              <div class="floating-card card-a">01</div>
+              <div class="floating-card card-b">02</div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow dark">学习进度</p>
+              <h2>继续上次的课程</h2>
+            </div>
+            <button class="text-button" data-go="library">查看全部 <span>→</span></button>
+          </div>
+
+          <div class="course-grid">
+            <article class="course-card featured-course" data-course="thinking">
+              <div class="course-cover cover-green">
+                <div class="cover-symbol">A</div>
+                <span data-course-count>0/3 节</span>
+              </div>
+              <div class="course-info">
+                <span class="course-tag">思维方法</span>
+                <h3>高效思考与学习法</h3>
+                <div class="progress-row">
+                  <div class="progress"><span data-course-progress></span></div>
+                  <b data-course-percent>0%</b>
+                </div>
+                <button class="text-button course-open" data-course-id="thinking">开始学习 →</button>
+              </div>
+            </article>
+
+            <article class="course-card featured-course" data-course="writing">
+              <div class="course-cover cover-blue">
+                <div class="cover-symbol">文</div>
+                <span data-course-count>0/3 节</span>
+              </div>
+              <div class="course-info">
+                <span class="course-tag">语言表达</span>
+                <h3>写出清晰有力的文字</h3>
+                <div class="progress-row">
+                  <div class="progress"><span data-course-progress></span></div>
+                  <b data-course-percent>0%</b>
+                </div>
+                <button class="text-button course-open" data-course-id="writing">开始学习 →</button>
+              </div>
+            </article>
+
+            <article class="course-card featured-course" data-course="focus">
+              <div class="course-cover cover-peach">
+                <div class="cover-symbol">时</div>
+                <span data-course-count>0/3 节</span>
+              </div>
+              <div class="course-info">
+                <span class="course-tag">时间管理</span>
+                <h3>用 25 分钟专注工作</h3>
+                <div class="progress-row">
+                  <div class="progress"><span data-course-progress></span></div>
+                  <b data-course-percent>0%</b>
+                </div>
+                <button class="text-button course-open" data-course-id="focus">开始学习 →</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="section-heading week-heading">
+            <div>
+              <p class="eyebrow dark">本周数据</p>
+              <h2>学习概览</h2>
+            </div>
+            <div class="week-total"><strong id="weeklyHours">0</strong> 小时</div>
+          </div>
+
+          <div class="overview-grid">
+            <article class="chart-card">
+              <div class="chart-header">
+                <h3>学习时长</h3>
+                <span>本周</span>
+              </div>
+              <div class="chart">
+                <div class="chart-lines"><i></i><i></i><i></i><i></i></div>
+                <div class="bars">
+                  <div data-weekday="1"><span></span><b>一</b></div>
+                  <div data-weekday="2"><span></span><b>二</b></div>
+                  <div data-weekday="3"><span></span><b>三</b></div>
+                  <div data-weekday="4"><span></span><b>四</b></div>
+                  <div data-weekday="5"><span></span><b>五</b></div>
+                  <div data-weekday="6"><span></span><b>六</b></div>
+                  <div data-weekday="0"><span></span><b>日</b></div>
+                </div>
+              </div>
+            </article>
+            <article class="streak-card">
+              <div class="streak-ring">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+                  <circle class="ring-value" cx="60" cy="60" r="50"></circle>
+                </svg>
+                <div><strong id="streakDays">0</strong><span>天连续</span></div>
+              </div>
+              <p>坚持就是进步！<br />每天完成一节课，积累学习习惯。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="libraryView" class="view">
+          <div class="section-heading">
+            <div><p class="eyebrow dark">课程中心</p><h2>课程库</h2></div>
+          </div>
+          <div class="course-grid" id="libraryGrid"></div>
+        </section>
+
+        <section id="reviewView" class="view">
+          <div class="section-heading">
+            <div><p class="eyebrow dark">间隔记忆</p><h2>今日复习</h2></div>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+        </section>
+
+        <section id="progressView" class="view">
+          <div class="section-heading">
+            <div><p class="eyebrow dark">我的成长</p><h2>学习记录</h2></div>
+          </div>
+          <div class="stats-grid">
+            <article><span>累计学习</span><strong><span id="totalHours">0</span><small> 小时</small></strong></article>
+            <article><span>完成课程</span><strong><span id="completedLessons">0</span><small> 节</small></strong></article>
+            <article><span>连续学习</span><strong><span id="progressStreak">0</span><small> 天</small></strong></article>
+          </div>
+          <p class="storage-note">学习记录保存在当前浏览器设备中；更换设备或清除浏览器数据后不会同步。</p>
+        </section>
+      </div>
+    </main>
+
+    <div class="lesson-modal" id="lessonModal" aria-hidden="true">
+      <div class="modal-panel">
+        <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+        <span class="eyebrow dark">今日微课 · 01</span>
+        <h2>先写下真正的问题</h2>
+        <p>学习和决策的第一步，不是寻找答案，而是把问题说清楚。</p>
+        <blockquote>“当问题足够清晰，答案往往已经出现了一半。”</blockquote>
+        <div class="modal-actions">
+          <button class="text-button" id="prevCard">上一条</button>
+          <button class="primary-button" id="nextCard">下一条 <span>→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
